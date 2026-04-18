@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story Begins</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow:hidden;
+background:
+linear-gradient(rgba(20,0,40,0.45),rgba(60,0,40,0.60)),
+url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+position:relative;
+}
+
+/* floating hearts */
+body::before{
+content:"❤";
+position:absolute;
+top:12%;
+left:10%;
+font-size:60px;
+color:rgba(255,182,193,0.25);
+animation:float1 6s ease-in-out infinite;
+}
+
+body::after{
+content:"❤";
+position:absolute;
+bottom:15%;
+right:12%;
+font-size:70px;
+color:rgba(255,105,180,0.22);
+animation:float2 7s ease-in-out infinite;
+}
+
+@keyframes float1{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+}
+
+@keyframes float2{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(18px);}
+}
+
+.content{
+max-width:720px;
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:50px;
+color:#ffd6e8;
+text-shadow:0 0 18px rgba(255,192,203,0.9);
+margin-bottom:14px;
+}
+
+.tag{
+font-size:20px;
+color:#fff0f6;
+margin-bottom:35px;
+}
+
+.question{
+font-size:32px;
+line-height:1.7;
+color:#ffe066;
+font-weight:bold;
+margin-bottom:28px;
+text-shadow:0 0 10px rgba(255,215,0,0.4);
+}
+
+.input-wrap{
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+input{
+width:340px;
+padding:16px 22px;
+border:none;
+outline:none;
+border-radius:50px;
+font-size:18px;
+text-align:center;
+background:rgba(255,255,255,0.9);
+}
+
+button{
+padding:16px 28px;
+border:none;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(45deg,#ff7eb3,#ff4fa0);
+color:white;
+transition:0.4s;
+box-shadow:0 0 18px rgba(255,105,180,0.45);
+}
+
+button:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+#result{
+margin-top:22px;
+font-size:22px;
+color:#ffd6e8;
+min-height:35px;
+font-weight:bold;
+}
+
+.footer{
+margin-top:32px;
+font-size:20px;
+color:#fff0f6;
+}
+
+/* mobile */
+@media(max-width:768px){
+
+h1{
+font-size:36px;
+}
+
+.tag{
+font-size:16px;
+}
+
+.question{
+font-size:24px;
+}
+
+.input-wrap{
+flex-direction:column;
+}
+
+input,button{
+width:100%;
+font-size:16px;
+padding:14px;
+}
+
+#result{
+font-size:17px;
+}
+
+.footer{
+font-size:16px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<section class="content">
+
+<h1> Five Hearts💖 One Story </h1>
+
+<p class="question">
+Do you remember the place where this beautiful bond first started? ✨
+</p>
+
+<div class="input-wrap">
+<input type="text" id="answer" placeholder="Enter your answer">
+<button onclick="checkAnswer()">Unlock Memories 💞</button>
+</div>
+
+<p id="result"></p>
+
+<p class="footer">🌸 Friendship begins with one moment 🌸</p>
+
+</section>
+
+<script>
+function checkAnswer(){
+let ans=document.getElementById("answer").value.trim().toLowerCase();
+
+if(ans==="school"){
+document.getElementById("result").innerHTML="💝 Correct... Opening next page ✨";
+setTimeout(function(){
+window.location.href="sec.html";
+},1500);
+}else{
+document.getElementById("result").innerHTML="💔 Wrong answer... Try again!";
+}
+}
+</script>
+
+</body>
+</html>
